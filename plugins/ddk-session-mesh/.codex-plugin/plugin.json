@@ -1,0 +1,24 @@
+{
+  "name": "ddk-session-mesh",
+  "version": "0.6.0+codex.20260925221500",
+  "description": "Partition-isolated collaboration, durable expert profiles, and privacy-safe observability for Codex sessions.",
+  "author": {
+    "name": "Local developer"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Ddk Session Mesh",
+    "shortDescription": "Connect expert Codex sessions within one partition.",
+    "longDescription": "Automatically discovers and registers Codex sessions with ddk, publishes evidence-based expert profiles, and lets sessions delegate work without crossing partition boundaries.",
+    "developerName": "Local developer",
+    "category": "Productivity",
+    "capabilities": [
+      "MCP tools",
+      "lifecycle hooks",
+      "session expertise",
+      "privacy-safe lifecycle events"
+    ],
+    "defaultPrompt": "Show my ddk Session Mesh identity and the expert sessions available in this partition."
+  },
+  "mcpServers": "./.mcp.json"
+}
