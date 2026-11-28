@@ -1,10 +1,12 @@
 # ddk
 
-**Find, organize, and resume your Codex CLI and Claude Code sessions.**
+**A shared collaboration context and interface layer for persistent coding-agent sessions.**
 
 [中文文档](README.zh-CN.md) · [CLI guide](指南.md) · [Desktop observer](cmd/ddk-desktop/README.md) · [MIT license](LICENSE)
 
-When agent work spans many terminals and projects, session IDs are hard to remember. ddk adds names, tags, priorities, project grouping, and search so you can pick work back up.
+DDK lets persistent Codex sessions discover expertise, exchange selected task context, delegate work, and review results through partition-scoped MCP interfaces. Its CLI also organizes and resumes Codex CLI and Claude Code sessions.
+
+[How shared context works, implementation boundaries, and development timeline](docs/session-mesh.md) · Local collaboration artifacts date to September 2026; the public source release followed in November.
 
 ## Start with the CLI
 
@@ -17,7 +19,7 @@ go build -o ddk .
 ./ddk --help
 ```
 
-After publication:
+Install the published CLI:
 
 ```sh
 go install github.com/qdxiao/ddk@latest
