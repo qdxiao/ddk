@@ -40,7 +40,7 @@ The bundled Codex plugin lets sessions in the same partition publish expertise p
 ddk install codex
 ```
 
-Installation registers a local plugin and, on macOS, a background LaunchAgent. Review the plugin hooks in Codex before use. See [installation and lifecycle details](README.zh-CN.md#session-mesh实验性).
+`ddk install codex` currently supports macOS only. It installs the local plugin and registers a background LaunchAgent. Linux CLI downloads support session management, but this command does not install Session Mesh on Linux. Review the plugin hooks in Codex before use. See [installation and lifecycle details](README.zh-CN.md#session-mesh实验性).
 
 For a concrete example, one Codex session can hand a transaction-design review to another session in the same partition. The reviewer gets the objective and the context the sender chooses to provide. The sender can ask for verification evidence before accepting the result.
 
