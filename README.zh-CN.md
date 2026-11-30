@@ -10,7 +10,9 @@ DDK 通过分区内的 MCP 接口，让 Codex 会话发现其他专家、传递�
 
 ## 先试会话管理
 
-如果你经常忘记上次在哪个会话改了代码，可以按项目、标题或标签找到它，再回到原工具继续。需要 Go 1.23.7+，以及你要使用的 Codex CLI 或 Claude Code。
+[下载 macOS 或 Linux 版 DDK 命令行工具](https://github.com/qdxiao/ddk/releases/tag/v0.1.0)，无需安装 Go。解压后运行 `./ddk --help`。下载包只有 CLI，Session Mesh 需要单独配置。
+
+如果你经常忘记上次在哪个会话改了代码，可以按项目、标题或标签找到它，再回到原工具继续。要管理真实会话，请先安装对应的 Codex CLI 或 Claude Code。以下命令是通过源码安装 DDK 的方式，需要 Go 1.23.7+。
 
 ```sh
 go install github.com/qdxiao/ddk@latest

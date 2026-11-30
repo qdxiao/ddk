@@ -10,7 +10,9 @@ Use the CLI to find a past session by project, title, or tag and pick up where y
 
 ## Start with the CLI
 
-Requires Go 1.23.7 or newer and the `codex` or `claude` CLI you want to use.
+[Download the DDK CLI for macOS or Linux](https://github.com/qdxiao/ddk/releases/tag/v0.1.0). No Go toolchain is needed for these archives. Extract the archive and run `./ddk --help`. The download is CLI-only; Session Mesh setup is separate.
+
+To manage real sessions, install the `codex` or `claude` CLI you want to use. To build DDK from source, use Go 1.23.7 or newer.
 
 ```sh
 git clone https://github.com/qdxiao/ddk.git
