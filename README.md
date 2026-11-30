@@ -1,10 +1,10 @@
 # ddk
 
-**A shared collaboration context and interface layer for persistent coding-agent sessions.**
+**Find and resume Codex CLI and Claude Code sessions. Try task handoff between Codex sessions.**
 
 [中文文档](README.zh-CN.md) · [CLI guide](指南.md) · [Desktop observer](cmd/ddk-desktop/README.md) · [MIT license](LICENSE)
 
-DDK lets persistent Codex sessions discover expertise, exchange selected task context, delegate work, and review results through partition-scoped MCP interfaces. Its CLI also organizes and resumes Codex CLI and Claude Code sessions.
+Use the CLI to find a past session by project, title, or tag and pick up where you left off. The experimental Session Mesh lets Codex sessions hand off a task with selected context and acceptance criteria, then review the result. It does not merge full chat histories.
 
 [How shared context works, implementation boundaries, and development timeline](docs/session-mesh.md) · Local collaboration artifacts date to September 2026; the public source release followed in November.
 
@@ -39,6 +39,14 @@ ddk install codex
 ```
 
 Installation registers a local plugin and, on macOS, a background LaunchAgent. Review the plugin hooks in Codex before use. See [installation and lifecycle details](README.zh-CN.md#session-mesh实验性).
+
+For a concrete example, one Codex session can hand a transaction-design review to another session in the same partition. The reviewer gets the objective and the context the sender chooses to provide. The sender can ask for verification evidence before accepting the result.
+
+To exercise the handoff, revision, and acceptance against the local MCP implementation, run this from a source checkout. It uses temporary data and does not install hooks or start Codex App:
+
+```sh
+go test ./internal/mcp -run '^TestDelegateSubmitReviewAndAcceptThroughMCP$' -v
+```
 
 The optional Wails desktop app observes task topology and events. It is not a task coordinator. Desktop builds need Node.js, npm, Wails v2, and platform build prerequisites; see its [README](cmd/ddk-desktop/README.md).
 

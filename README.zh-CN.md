@@ -8,6 +8,17 @@ DDK 通过分区内的 MCP 接口，让 Codex 会话发现其他专家、传递�
 
 [上下文接口、能力边界与开发时间线](docs/session-mesh.md)：原始本地协作代码和 Skill 已有 2026 年 9 月 25 日记录，早于 DeepSeek 官方 Super-agent 原型的 10 月 31 日提交；DDK 的 GitHub 公开发布为 11 月 28 日。两者是机制对照，不宣称接口兼容或官方关联。
 
+## 先试会话管理
+
+如果你经常忘记上次在哪个会话改了代码，可以按项目、标题或标签找到它，再回到原工具继续。需要 Go 1.23.7+，以及你要使用的 Codex CLI 或 Claude Code。
+
+```sh
+go install github.com/qdxiao/ddk@latest
+ddk sync
+ddk list
+ddk last
+```
+
 ## Session Mesh（实验性）
 
 仓库中已经包含 Codex Session Mesh 的基础能力：
@@ -51,6 +62,14 @@ ddk_fail_task
 整个网络没有永久主节点。收到某项复杂任务的 Session 只是该任务的临时责任方；每个 Session 都只验收自己的直接子任务，并在必要子任务全部 `accepted` 后向自己的上游或用户整合交付。任务链支持有限深度、循环检测和最大返工次数。
 
 日常交互设计为由 Codex App/CLI 自然语言触发这些工具，不要求用户另外打开终端操作 ddk。CLI 中的 `ddk hook session-start` 和 `ddk mcp-server` 是插件及诊断入口，不是日常用户界面。
+
+### 试一次委派、返工和验收
+
+从源码仓库根目录运行下面的测试。它用临时数据调用本地 MCP 实现，走一遍任务发出、结果提交、补充验证证据和最终验收。不安装 Hook，也不启动 Codex App。
+
+```sh
+go test ./internal/mcp -run '^TestDelegateSubmitReviewAndAcceptThroughMCP$' -v
+```
 
 ### DDK Desktop（观察端）
 
