@@ -87,7 +87,9 @@ go test ./internal/mcp -run '^TestDelegateSubmitReviewAndAcceptThroughMCP$' -v
 
 当前插件会采集 `SessionStart`、`UserPromptSubmit`、`PreToolUse`、`PostToolUse`、`PermissionRequest`、`Stop`、`Interrupt` 和 `SessionEnd` 的隐私安全事件。Hook 更新后需要在 Codex 的 `/hooks` 中重新审核。
 
-首次安装完成后的唯一一次终端操作：
+`ddk install codex` 目前仅支持 macOS。Linux 仍可使用 CLI 管理会话，但此命令不会在 Linux 上安装 Session Mesh。
+
+在 macOS 上安装 DDK CLI 后，运行一次：
 
 ```bash
 ddk install codex
