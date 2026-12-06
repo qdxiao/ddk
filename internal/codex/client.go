@@ -51,20 +51,52 @@ type rpcError struct {
 }
 
 type Thread struct {
-	ID           string `json:"id"`
-	SessionID    string `json:"sessionId"`
-	Name         string `json:"name"`
-	Preview      string `json:"preview"`
-	CWD          string `json:"cwd"`
-	Ephemeral    bool   `json:"ephemeral"`
-	IsPinned     bool   `json:"isPinned"`
-	CreatedAt    int64  `json:"createdAt"`
-	UpdatedAt    int64  `json:"updatedAt"`
-	LastActiveAt int64  `json:"lastActiveAt"`
+	Section      *Section `json:"section"`
+	SectionKnown bool     `json:"-"`
+	ID           string   `json:"id"`
+	SessionID    string   `json:"sessionId"`
+	Name         string   `json:"name"`
+	Preview      string   `json:"preview"`
+	CWD          string   `json:"cwd"`
+	Ephemeral    bool     `json:"ephemeral"`
+	IsPinned     bool     `json:"isPinned"`
+	CreatedAt    int64    `json:"createdAt"`
+	UpdatedAt    int64    `json:"updatedAt"`
+	LastActiveAt int64    `json:"lastActiveAt"`
 	Status       struct {
 		Type        string   `json:"type"`
 		ActiveFlags []string `json:"activeFlags"`
 	} `json:"status"`
+}
+
+type Section struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// Presence matters: explicit null means private; an absent field means the
+// older server needs desktop-state compatibility lookup.
+func (t *Thread) UnmarshalJSON(data []byte) error {
+	type wire Thread
+	var decoded wire
+	if err := json.Unmarshal(data, &decoded); err != nil {
+		return err
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	*t = Thread(decoded)
+	_, t.SectionKnown = fields["section"]
+	return nil
+}
+
+func (c *Client) ReadThread(id string) (Thread, error) {
+	var result struct {
+		Thread Thread `json:"thread"`
+	}
+	err := c.call("thread/read", map[string]any{"threadId": id, "includeTurns": false}, &result)
+	return result.Thread, err
 }
 
 func FindBinary() (string, error) {
@@ -106,7 +138,8 @@ func Start(stderr io.Writer) (*Client, error) {
 	client.scanner.Buffer(make([]byte, 64*1024), 4*1024*1024)
 	var initialized json.RawMessage
 	if err := client.call("initialize", map[string]any{
-		"clientInfo": map[string]any{"name": "ddk", "title": "ddk", "version": "0.6.0"},
+		"clientInfo":   map[string]any{"name": "ddk", "title": "ddk", "version": "0.6.0"},
+		"capabilities": map[string]any{"experimentalApi": true},
 	}, &initialized); err != nil {
 		client.Close()
 		if details := strings.TrimSpace(logs.String()); details != "" {

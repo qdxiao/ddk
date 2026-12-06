@@ -6,12 +6,14 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"sort"
 	"strings"
 	"time"
 
+	"github.com/qdxiao/ddk/internal/codex"
 	"github.com/qdxiao/ddk/internal/model"
 )
 
@@ -188,11 +190,31 @@ func (s AppPartitions) PartitionFor(sessionID, hostID string) model.Partition {
 }
 
 func ResolveCodexAppPartition(sessionID string) (model.Partition, error) {
+	client, err := codex.Start(io.Discard)
+	if err == nil {
+		thread, readErr := client.ReadThread(sessionID)
+		_ = client.Close()
+		if readErr != nil {
+			return model.Partition{}, fmt.Errorf("read authoritative Codex section: %w", readErr)
+		}
+		if thread.SectionKnown {
+			return CodexThreadPartition(thread), nil
+		}
+	} else {
+		return model.Partition{}, fmt.Errorf("start Codex section lookup: %w", err)
+	}
 	snapshot, err := LoadCodexAppPartitions("", localHostID)
 	if err != nil {
 		return model.Partition{}, err
 	}
 	return snapshot.PartitionFor(sessionID, localHostID), nil
+}
+
+func CodexThreadPartition(thread codex.Thread) model.Partition {
+	if thread.Section != nil && strings.TrimSpace(thread.Section.ID) != "" {
+		return appHostSectionPartition(localHostID, thread.Section.ID, thread.Section.Name)
+	}
+	return newPartition("codex-app-private:"+localHostID+":"+thread.ID, "Private "+shortID(thread.ID), "codex-app-private")
 }
 
 func appSectionPartition(accountID, sectionID, name string) model.Partition {

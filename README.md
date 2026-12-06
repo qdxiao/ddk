@@ -8,6 +8,8 @@ Use the CLI to find a past session by project, title, or tag and pick up where y
 
 [How shared context works, implementation boundaries, and development timeline](docs/session-mesh.md) · Local collaboration artifacts date to September 2026; the public source release followed in November.
 
+Read the design essay: [Exploring DDK: persistent agent collaboration without full context sharing](docs/ddk-design-exploration.zh-CN.md) (Chinese).
+
 ## Start with the CLI
 
 [Download the DDK CLI for macOS or Linux](https://github.com/qdxiao/ddk/releases/tag/v0.1.0). No Go toolchain is needed for these archives. Extract the archive and run `./ddk --help`. The download is CLI-only; Session Mesh setup is separate.

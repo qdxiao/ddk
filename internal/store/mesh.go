@@ -164,7 +164,13 @@ func (s *Store) PublishProfile(sessionID, capability string, profile model.Agent
 			}
 			profile.Revision = 1
 			if db.MeshSessions[i].Profile != nil {
-				profile.Revision = db.MeshSessions[i].Profile.Revision + 1
+				previous := *db.MeshSessions[i].Profile
+				if strings.TrimSpace(profile.PrimaryRole) != strings.TrimSpace(previous.PrimaryRole) {
+					return errors.New("primary_role is the persistent expert responsibility; keep the existing role and add new scopes to secondary_roles")
+				}
+				profile = mergeProfile(previous, profile)
+				profile.Revision = previous.Revision + 1
+				db.MeshSessions[i].ProfileHistory = append(db.MeshSessions[i].ProfileHistory, previous)
 			}
 			profile.UpdatedAt = time.Now()
 			db.MeshSessions[i].Profile = &profile

@@ -15,6 +15,10 @@ type threadLister interface {
 	ListThreads(archived bool) ([]codex.Thread, error)
 }
 
+type threadReader interface {
+	ReadThread(string) (codex.Thread, error)
+}
+
 type Report struct {
 	Seen     int
 	Observed int
@@ -34,16 +38,33 @@ func RunWithState(s *store.Store, client threadLister, statePath string) (Report
 		return Report{}, fmt.Errorf("list Codex sessions: %w", err)
 	}
 	report := Report{Seen: len(threads)}
-	appPartitions, err := mesh.LoadCodexAppPartitions(statePath, "local")
-	if err != nil {
-		return report, err
+	var appPartitions mesh.AppPartitions
+	for _, thread := range threads {
+		if !thread.SectionKnown {
+			appPartitions, err = mesh.LoadCodexAppPartitions(statePath, "local")
+			if err != nil {
+				return report, err
+			}
+			break
+		}
 	}
 	for _, thread := range uniqueThreads(threads) {
 		if thread.ID == "" || thread.Ephemeral {
 			report.Skipped++
 			continue
 		}
+		if reader, ok := client.(threadReader); ok {
+			current, readErr := reader.ReadThread(thread.ID)
+			if readErr != nil {
+				report.Errors = append(report.Errors, fmt.Errorf("read current Codex section: %w", readErr))
+				continue
+			}
+			thread.Section, thread.SectionKnown = current.Section, current.SectionKnown
+		}
 		partition := appPartitions.PartitionFor(thread.ID, "local")
+		if thread.SectionKnown {
+			partition = mesh.CodexThreadPartition(thread)
+		}
 		lastSeen := unixTime(thread.LastActiveAt)
 		if lastSeen.IsZero() {
 			lastSeen = unixTime(thread.UpdatedAt)

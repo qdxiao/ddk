@@ -3,6 +3,7 @@ package hook
 import (
 	"bytes"
 	"encoding/json"
+	"github.com/qdxiao/ddk/internal/model"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -16,7 +17,9 @@ func TestSessionStartRegistersAndReturnsContext(t *testing.T) {
 	s := store.New(filepath.Join(root, "data.json"))
 	input := `{"session_id":"thr_1","cwd":` + quoted(root) + `,"model":"test","permission_mode":"default"}`
 	var out bytes.Buffer
-	if err := SessionStart(strings.NewReader(input), &out, s); err != nil {
+	if err := sessionStart(strings.NewReader(input), &out, s, func(string) (model.Partition, error) {
+		return model.Partition{ID: "test-partition", Name: "test"}, nil
+	}); err != nil {
 		t.Fatal(err)
 	}
 	var response sessionStartOutput

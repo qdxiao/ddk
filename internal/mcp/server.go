@@ -362,7 +362,7 @@ func tools() []tool {
 		{Name: "ddk_whoami", Description: "Return this session's authenticated identity and partition.", InputSchema: identitySchema(nil)},
 		{Name: "ddk_list_peers", Description: "List only persistent Codex sessions in the caller's partition. Cross-partition sessions are never returned.", InputSchema: identitySchema(nil)},
 		{Name: "ddk_get_profile", Description: "Read one peer's detailed expert profile, only when it belongs to the caller's partition.", InputSchema: identitySchema(map[string]any{"target_session_id": map[string]any{"type": "string"}}, "target_session_id")},
-		{Name: "ddk_publish_profile", Description: "Publish or revise this session's detailed expert profile after genuine project familiarization or verified work.", InputSchema: identitySchema(map[string]any{"profile": profileSchema}, "profile")},
+		{Name: "ddk_publish_profile", Description: "Accumulate verified expertise for this session. Read ddk_whoami first and synthesize the existing introduction with new work. Keep primary_role unchanged; structured facts are merged and deduplicated, previous revisions are retained in session.profile_history. Summary is caller-synthesized, not server-generated.", InputSchema: identitySchema(map[string]any{"profile": profileSchema}, "profile")},
 		{Name: "ddk_delegate_task", Description: "Persist a task for one explicitly selected same-partition session and return an authenticated Codex App delivery packet. The caller must deliver it with send_message_to_thread and confirm or report delivery.", InputSchema: identitySchema(map[string]any{
 			"target_session_id":   map[string]any{"type": "string"},
 			"title":               map[string]any{"type": "string"},

@@ -13,6 +13,8 @@ Partition membership is a hard security boundary. Discover peers and authorize c
 
 After genuinely familiarizing yourself with a project, or after completing work that materially changes your expertise, call `ddk_publish_profile`.
 
+Before every update, call `ddk_whoami` and read `session.profile`. Keep the existing display name and primary role: they identify your persistent specialty, not the latest task. Combine the previous introduction with verified work from this task into a cumulative summary (maximum 2000 characters). Preserve prior responsibilities, projects, contributions and evidence; append new verified facts and deduplicate. Never describe only the latest task or infer that omitted fields delete earlier knowledge. Put additional specialties in secondary_roles. DDK merges structured facts and retains every previous profile revision in session.profile_history; read that history when older narrative details are needed. Do not claim that the server performs semantic summarization. Previously overwritten profiles cannot be reconstructed without another surviving source.
+
 Make the profile detailed but evidence-based:
 
 - State a clear display name, primary role, and useful summary.

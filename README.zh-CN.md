@@ -8,6 +8,8 @@ DDK 通过分区内的 MCP 接口，让 Codex 会话发现其他专家、传递�
 
 [上下文接口、能力边界与开发时间线](docs/session-mesh.md)：原始本地协作代码和 Skill 已有 2026 年 9 月 25 日记录，早于 DeepSeek 官方 Super-agent 原型的 10 月 31 日提交；DDK 的 GitHub 公开发布为 11 月 28 日。两者是机制对照，不宣称接口兼容或官方关联。
 
+设计长文：[探索 DDK：让不共享全部上下文的 Agent 持续协作](docs/ddk-design-exploration.zh-CN.md)。
+
 ## 先试会话管理
 
 [下载 macOS 或 Linux 版 DDK 命令行工具](https://github.com/qdxiao/ddk/releases/tag/v0.1.0)，无需安装 Go。解压后运行 `./ddk --help`。下载包只有 CLI，Session Mesh 需要单独配置。

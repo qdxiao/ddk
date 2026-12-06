@@ -1,6 +1,6 @@
 {
   "name": "ddk-session-mesh",
-  "version": "0.6.0+codex.20260925221500",
+  "version": "0.6.1+codex.20261201",
   "description": "Partition-isolated collaboration, durable expert profiles, and privacy-safe observability for Codex sessions.",
   "author": {
     "name": "Local developer"

@@ -51,19 +51,20 @@ type AgentProfile struct {
 // MeshSession represents a durable Codex session inside exactly one partition.
 // CapabilityHash is never returned to callers.
 type MeshSession struct {
-	SessionID        string        `json:"session_id"`
-	PartitionID      string        `json:"partition_id"`
-	CWD              string        `json:"cwd"`
-	Model            string        `json:"model,omitempty"`
-	PermissionMode   string        `json:"permission_mode,omitempty"`
-	Status           string        `json:"status"`
-	RuntimeStatus    string        `json:"runtime_status,omitempty"`
-	RuntimeUpdatedAt time.Time     `json:"runtime_updated_at,omitempty"`
-	CapabilityHash   string        `json:"capability_hash,omitempty"`
-	Profile          *AgentProfile `json:"profile,omitempty"`
-	RegisteredAt     time.Time     `json:"registered_at"`
-	LastSeenAt       time.Time     `json:"last_seen_at"`
-	ProfileUpdatedAt time.Time     `json:"profile_updated_at,omitempty"`
+	SessionID        string         `json:"session_id"`
+	PartitionID      string         `json:"partition_id"`
+	CWD              string         `json:"cwd"`
+	Model            string         `json:"model,omitempty"`
+	PermissionMode   string         `json:"permission_mode,omitempty"`
+	Status           string         `json:"status"`
+	RuntimeStatus    string         `json:"runtime_status,omitempty"`
+	RuntimeUpdatedAt time.Time      `json:"runtime_updated_at,omitempty"`
+	CapabilityHash   string         `json:"capability_hash,omitempty"`
+	Profile          *AgentProfile  `json:"profile,omitempty"`
+	ProfileHistory   []AgentProfile `json:"profile_history,omitempty"`
+	RegisteredAt     time.Time      `json:"registered_at"`
+	LastSeenAt       time.Time      `json:"last_seen_at"`
+	ProfileUpdatedAt time.Time      `json:"profile_updated_at,omitempty"`
 }
 
 type Peer struct {

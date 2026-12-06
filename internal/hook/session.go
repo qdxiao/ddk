@@ -26,11 +26,15 @@ type sessionStartOutput struct {
 }
 
 func SessionStart(in io.Reader, out io.Writer, dataStore *store.Store) error {
+	return sessionStart(in, out, dataStore, mesh.ResolveCodexAppPartition)
+}
+
+func sessionStart(in io.Reader, out io.Writer, dataStore *store.Store, resolve func(string) (model.Partition, error)) error {
 	var event SessionEvent
 	if err := json.NewDecoder(in).Decode(&event); err != nil {
 		return fmt.Errorf("decode SessionStart event: %w", err)
 	}
-	partition, err := mesh.ResolveCodexAppPartition(event.SessionID)
+	partition, err := resolve(event.SessionID)
 	if err != nil {
 		return fmt.Errorf("resolve partition: %w", err)
 	}
@@ -50,6 +54,7 @@ func SessionStart(in io.Reader, out io.Writer, dataStore *store.Store) error {
 			"Partition boundaries are mandatory: never attempt to discover or communicate with sessions outside this partition. "+
 			"For ddk MCP tools, use session_id=%s and capability=%s. "+
 			"After you have genuinely familiarized yourself with this project, publish a detailed, evidence-based expert profile with ddk_publish_profile. "+
+			"Before updating, read your existing profile with ddk_whoami; preserve your primary role and cumulatively synthesize earlier knowledge with this task's verified contributions. Never replace your expertise with only the latest task. "+
 			"For a complex task, keep doing the portions you understand, delegate bounded portions that need another expert, and review every direct child result. "+
 			"A required delegated task is not complete when submitted: do not give a final integrated answer until you have accepted it, and request a revision with concrete feedback when it is inadequate. "+
 			"Do not claim expertise that is not supported by inspected code, completed work, or verification.",
